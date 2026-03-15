@@ -591,5 +591,3 @@ For additional help or issues not covered in this guide:
 4. **Contact Administrator**: For backend configuration or access issues
 
 ---
-
-
