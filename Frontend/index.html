@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InvisiGate</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #0f0f0f;
+        color: #ffffff;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      }
+      #root {
+        width: 100%;
+        min-height: 100vh;
+      }
+      .loading {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #0f0f0f;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="loading">Loading InvisiGate...</div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Error handling for failed script loads
+      window.addEventListener('error', function(e) {
+        console.error('Script error:', e);
+        document.getElementById('root').innerHTML = '<div class="loading" style="color: #ff4444;">Error loading application. Please check the console.</div>';
+      });
+      
+      // Timeout check - if React hasn't loaded in 5 seconds, show error
+      setTimeout(function() {
+        const root = document.getElementById('root');
+        if (root && root.children.length === 1 && root.children[0].classList.contains('loading')) {
+          root.innerHTML = '<div class="loading" style="color: #ff4444;">Application failed to load. Please check the console for errors.</div>';
+        }
+      }, 5000);
+    </script>
+  </body>
+</html>
+

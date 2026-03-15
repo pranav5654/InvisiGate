@@ -1,0 +1,12 @@
+{
+  "name": "invisigate-deployment",
+  "version": "1.0.0",
+  "description": "InvisiGate Deployment Package",
+  "scripts": {
+    "clean-comments": "node clean-comments.js",
+    "build-frontend": "cd Frontend && npm run build",
+    "build-electron": "cd electron && npm install && npm run build:win",
+    "deploy": "bash deploy.sh"
+  }
+}
+
